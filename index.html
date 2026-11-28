@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    git --version
+    <title>BugBuddy | Práctica y depuración de JavaScript</title>
+    <link rel="icon" type="image/jpeg" href="Png-Icon-Logo.jpeg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <div class="mascot-container">
+                <img src="Png-Mascot-And-Name.jpeg" alt="Mascota de BugBuddy, tu compañero para aprender a programar" class="mascot-image">
+            </div>
+            <div class="header-text">
+                <h1 class="logo neon-text">BugBuddy</h1>
+                <p class="subtitle">Practica JavaScript, reconoce errores y aprende a depurarlos</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="page-introduction" aria-labelledby="pageIntroductionTitle">
+                <h2 id="pageIntroductionTitle" class="introduction-title">¿Qué puedes hacer en BugBuddy?</h2>
+                <div class="introduction-content">
+                    <p>
+                        BugBuddy es un espacio para practicar JavaScript: escribe y ejecuta tu código,
+                        reconoce los errores, interpreta los resultados y registra tus ejercicios completados.
+                        Cada práctica te ayuda a convertir los fallos en oportunidades de aprendizaje y a llevar
+                        un récord personal de tu progreso.
+                    </p>
+                    <img
+                        class="introduction-image"
+                        src="bugbuddy-introduction-mascot.png?v=2"
+                        alt="Mascota de BugBuddy acompañando la explicación de la página"
+                    >
+                </div>
+            </section>
+
+            <!-- Laboratorio de práctica y depuración -->
+            <section class="section">
+                <h2 class="section-title">Laboratorio de depuración</h2>
+                <div class="debugger-area">
+                    <section class="code-editor" aria-label="Editor de JavaScript">
+                        <div class="editor-header">
+                            <label for="codeEditor" class="editor-title">Tu código JavaScript</label>
+                            <span class="editor-language">JavaScript</span>
+                        </div>
+                        <textarea id="codeEditor" class="code-input" aria-label="Código JavaScript para practicar" placeholder="// Escribe tu código aquí y ejecútalo para revisar su resultado
+function calcularPromedio(notas) {
+    let suma = 0;
+    for (let i = 0; i < notas.length; i++) {
+        suma += notas[i];
+    }
+    return suma / notas.length;
+}"></textarea>
+                    </section>
+
+                    <div class="debugger-controls">
+                        <button id="runCode" class="btn btn-success">▶ Probar mi código</button>
+                        <button id="clearCode" class="btn btn-secondary">Vaciar editor</button>
+                    </div>
+
+                    <section class="output-area" aria-labelledby="outputTitle">
+                        <div class="output-header">
+                            <span id="outputTitle" class="output-title">Resultado de la ejecución</span>
+                        </div>
+                        <div id="consoleOutput" class="console-output" role="log" aria-live="polite" aria-label="Salida y mensajes de error del código">
+                            <p class="console-placeholder">Aquí verás el resultado o los mensajes de error de tu código.</p>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- Seguimiento del progreso de estudiantes -->
+            <section class="section">
+                <h2 class="section-title">Progreso de estudiantes</h2>
+                <div class="students-table-container">
+                    <table id="studentsTable" class="students-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Estudiante</th>
+                                <th scope="col">Correo</th>
+                                <th scope="col">Nivel actual</th>
+                                <th scope="col">Récord personal de ejercicios</th>
+                                <th scope="col">Curso o tema</th>
+                                <th scope="col">Etapa de práctica</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr class="no-data">
+                                <td colspan="7">Aún no hay estudiantes en seguimiento. Registra uno para comenzar.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="stats-container">
+                    <article class="stat-card">
+                        <h3 class="stat-number" id="totalStudents">0</h3>
+                        <p class="stat-label">Estudiantes en seguimiento</p>
+                    </article>
+                    <article class="stat-card">
+                        <h3 class="stat-number" id="activeStudents">0</h3>
+                        <p class="stat-label">En práctica (5 o más ejercicios)</p>
+                    </article>
+                    <article class="stat-card">
+                        <h3 class="stat-number" id="avgExercises">0</h3>
+                        <p class="stat-label">Promedio de ejercicios por estudiante</p>
+                    </article>
+                </div>
+
+                <section class="data-controls" aria-labelledby="dataControlsTitle">
+                    <h3 id="dataControlsTitle" class="data-controls-title">Respaldo del progreso</h3>
+                    <p class="data-controls-subtitle">Los registros se guardan en este navegador; no hay una cuenta ni sincronización automática.</p>
+                    <p class="data-controls-hint" id="dataTransferHint">
+                        Para usar los mismos datos en otro navegador de este dispositivo, descarga el respaldo y selecciónalo allí.
+                        Restaurar reemplaza los registros de ese navegador. El archivo puede contener nombres y correos; guárdalo en un lugar privado.
+                    </p>
+                    <div class="data-controls-buttons">
+                        <button onclick="studentManager.exportData()" class="btn btn-secondary">📥 Descargar respaldo JSON</button>
+                        <label class="btn btn-secondary">
+                            📤 Restaurar desde JSON
+                            <input type="file" accept=".json" aria-describedby="dataTransferHint" onchange="studentManager.importData(event)" style="display: none;">
+                        </label>
+                        <button onclick="studentManager.clearAllData()" class="btn btn-danger">🗑️ Borrar registros</button>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Registro para el seguimiento del aprendizaje -->
+            <section class="section">
+                <h2 class="section-title">Añadir estudiante al seguimiento</h2>
+                <form id="studentForm" class="form">
+                    <div class="form-group">
+                        <label for="studentName">Nombre del estudiante *</label>
+                        <input type="text" id="studentName" name="studentName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentEmail">Correo electrónico *</label>
+                        <input type="email" id="studentEmail" name="studentEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentLevel">Nivel actual de programación *</label>
+                        <select id="studentLevel" name="studentLevel" required>
+                            <option value="">Elige el nivel actual</option>
+                            <option value="principiante">Principiante</option>
+                            <option value="intermedio">Intermedio</option>
+                            <option value="avanzado">Avanzado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentExercises">Mi récord personal de ejercicios completados *</label>
+                        <input type="number" id="studentExercises" name="studentExercises" min="0" max="100" aria-describedby="studentExercisesHint" required>
+                        <small id="studentExercisesHint" class="form-hint">Anota cuántos ejercicios has realizado hasta hoy. Usa un número entre 0 y 100 como referencia personal de tu progreso.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentCourse">Curso o tema que está aprendiendo</label>
+                        <input type="text" id="studentCourse" name="studentCourse" placeholder="Ej.: Fundamentos de JavaScript">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Guardar progreso del estudiante</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>BugBuddy | Herramienta didáctica para practicar programación y aprender a depurar</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
